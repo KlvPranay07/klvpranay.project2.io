@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexRide | Motorcycle Discovery Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#home" class="logo">Apex<span>Ride</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#garage">Garage</a>
+      <a href="#styles">Riding Styles</a>
+      <a href="#suggest">Add a Bike</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Built for the <span>Open Road</span></h1>
+      <p>
+        Explore iconic sportbikes, long-distance cruisers, and rugged adventure machines—compare specs and find your next ride.
+      </p>
+      <a href="#garage" class="btn-primary">Explore the Garage</a>
+    </div>
+  </section>
+
+  <!-- Filterable Garage Section -->
+  <section id="garage" class="section">
+    <div class="section-header">
+      <h2>Featured Bikes</h2>
+      <p>Filter by category and click any bike to view its full specifications.</p>
+    </div>
+
+    <div class="filter-buttons" role="group" aria-label="Filter bikes by category">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="sport">Sport</button>
+      <button class="filter-btn" data-filter="cruiser">Cruiser</button>
+      <button class="filter-btn" data-filter="adventure">Adventure</button>
+    </div>
+
+    <div class="bike-grid" id="bikeGrid">
+      <!-- Bike cards are generated dynamically by script.js -->
+    </div>
+  </section>
+
+  <!-- Riding Styles Section -->
+  <section id="styles" class="section section-alt">
+    <div class="section-header">
+      <h2>Explore Riding Styles</h2>
+      <p>Every machine is engineered for a different kind of thrill.</p>
+    </div>
+
+    <div class="style-grid">
+      <div class="style-card">
+        <h3>Sport &amp; Superbike</h3>
+        <p>Aggressive ergonomics, aerodynamic fairings, and high-revving engines built for cornering speed and track days.</p>
+      </div>
+      <div class="style-card">
+        <h3>Cruisers &amp; Retro</h3>
+        <p>Relaxed seating, strong low-end torque, and timeless metal styling made for effortless highway miles.</p>
+      </div>
+      <div class="style-card">
+        <h3>Adventure &amp; Touring</h3>
+        <p>Tall suspension, upright comfort, and rugged frames ready to tackle city streets, highways, and gravel trails.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add / Suggest a Bike Form -->
+  <section id="suggest" class="section">
+    <div class="section-header">
+      <h2>Suggest a Bike</h2>
+      <p>Want to add a dream machine to the garage? Submit its details below.</p>
+    </div>
+
+    <form id="suggestForm" class="suggest-form">
+      <div class="form-group">
+        <label for="bikeModel">Model Name</label>
+        <input type="text" id="bikeModel" placeholder="e.g., Kawasaki Ninja ZX-10R" required />
+      </div>
+      <div class="form-group">
+        <label for="bikeBrand">Brand</label>
+        <input type="text" id="bikeBrand" placeholder="e.g., Kawasaki" required />
+      </div>
+      <div class="form-group">
+        <label for="bikeEngine">Engine Capacity</label>
+        <input type="text" id="bikeEngine" placeholder="e.g., 998 cc" required />
+      </div>
+      <div class="form-group">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect" required>
+          <option value="" disabled selected>Select a category</option>
+          <option value="sport">Sport</option>
+          <option value="cruiser">Cruiser</option>
+          <option value="adventure">Adventure</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Add to Garage</button>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 ApexRide Motorcycle Hub &bull; Created by KLV Pranay</p>
+  </footer>
+
+  <!-- Interactive Spec Modal -->
+  <div class="modal-overlay" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close specs">&times;</button>
+      <span class="bike-tag" id="modalCategory">Sport</span>
+      <h2 id="modalTitle">Bike Name</h2>
+      <p class="modal-brand" id="modalBrand">Brand</p>
+      <div class="spec-list">
+        <div class="spec-item"><span>Engine</span><strong id="modalEngine">-</strong></div>
+        <div class="spec-item"><span>Power</span><strong id="modalPower">-</strong></div>
+        <div class="spec-item"><span>Top Speed</span><strong id="modalSpeed">-</strong></div>
+        <div class="spec-item"><span>Weight</span><strong id="modalWeight">-</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
